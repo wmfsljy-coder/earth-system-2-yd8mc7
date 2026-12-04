@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가상실험 · 지구의 열수지 장부 (지구시스템과학 Ⅱ-2 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 가상실험 — 칠판 강의(board-01.html) 「가상실험으로 확인」 장면에서 연다. 값은 이 단원의 열수지(태양 복사 100 단위)를 처음 상태로 둔 단순 모형. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  * { box-sizing: border-box; }
+  :root { --ink: #161b28; --mute: #5f6b80; --line: #d5dbe6; --soft: #f2f5f9; --blue: #1462d8; --red: #d9302c; --green: #198a4a; --sun: #e8a100; --lat: #1098ad; --sen: #2f9e44; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: var(--ink); word-break: keep-all; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 18px 22px 28px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  header .k { font-size: 15px; font-weight: 800; color: var(--mute); }
+  header h1 { font-size: 30px; font-weight: 900; letter-spacing: -.03em; margin: 2px 0 0; }
+  header nav a { font-size: 15px; font-weight: 800; color: var(--ink); text-decoration: none; padding: 8px 14px; border: 2px solid #c9d1dd; border-radius: 10px; background: #fff; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+  .panel { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: 0 2px 12px rgba(20,30,50,.07); }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: inherit; }
+  .temp { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .temp b { font-size: 54px; font-weight: 900; letter-spacing: -.03em; }
+  .temp .d { font-size: 22px; font-weight: 900; }
+  .temp .d.up { color: var(--red); } .temp .d.down { color: var(--blue); }
+  .sub { font-size: 17px; color: var(--mute); margin: 4px 0 0; line-height: 1.5; }
+  h2 { font-size: 19px; font-weight: 900; margin: 18px 0 8px; }
+  .ctl { margin: 10px 0 4px; }
+  .ctl label { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; }
+  .ctl label span { color: var(--blue); }
+  input[type=range] { width: 100%; height: 34px; accent-color: var(--blue); }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; }
+  .presets button { font: inherit; font-size: 16px; font-weight: 900; padding: 11px 14px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+  .presets button.gh { border-color: var(--red); color: var(--red); }
+  .presets button.al { border-color: var(--blue); color: var(--blue); }
+  .presets button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .ask { font-size: 16px; font-weight: 800; background: #fff6cc; border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.45; }
+  th { width: 74px; font-weight: 900; }
+  td.ok { width: 44px; text-align: center; font-weight: 900; color: var(--green); font-size: 20px; }
+  .note { font-size: 14px; color: var(--mute); margin: 12px 0 0; line-height: 1.55; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } header h1 { font-size: 24px; } .temp b { font-size: 42px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="k">지구시스템과학 Ⅱ-2 01 · 대기의 선택적 흡수와 열수지 · 가상실험</div><h1>열수지 장부를 흔들어 보기</h1></div>
+    <nav><a href="board-01.html#14">← 칠판 강의</a><a href="index.html">단원 화면</a></nav>
+  </header>
+
+  <div class="grid">
+    <div class="panel">
+      <svg id="hb" viewBox="0 0 1100 440" role="img" aria-label="우주, 대기, 지표 사이를 오가는 에너지 흐름 화살표. 숫자는 태양 복사를 100으로 둔 양"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="temp"><b id="t">15.0 ℃</b><span class="d" id="dt"></span></div>
+      <p class="sub">지표 평균 기온 · <span id="recv"></span></p>
+
+      <h2>조건 바꾸기</h2>
+      <div class="presets">
+        <button type="button" data-p="base" class="on">처음 상태</button>
+        <button type="button" data-p="gh" class="gh">온실 기체 늘리기</button>
+        <button type="button" data-p="al" class="al">반사율 높이기</button>
+      </div>
+      <p class="ask" id="ask">먼저 예상해 보세요. 지표가 받는 에너지는 들어온 햇빛 100보다 클까요, 작을까요?</p>
+      <div class="ctl">
+        <label for="eps">온실 기체 · 지표 복사를 대기가 흡수하는 비율 <span id="epsV"></span></label>
+        <input type="range" id="eps" min="80" max="98" step="0.1">
+      </div>
+      <div class="ctl">
+        <label for="alb">반사율 · 구름·얼음이 많을수록 큼 <span id="albV"></span></label>
+        <input type="range" id="alb" min="20" max="40" step="1">
+      </div>
+
+      <h2>세 곳의 장부</h2>
+      <table>
+        <tr><th>대기권 밖</th><td id="lSpace"></td><td class="ok" id="oSpace"></td></tr>
+        <tr><th>대기</th><td id="lAir"></td><td class="ok" id="oAir"></td></tr>
+        <tr><th>지표</th><td id="lSfc"></td><td class="ok" id="oSfc"></td></tr>
+      </table>
+      <p class="note">⚠ 단순 모형입니다. 처음 상태는 이 단원의 열수지 값(태양 복사 100 기준)이고, 조건을 바꾸면 새 평형을 계산합니다. 되먹임(얼음이 녹는 것, 수증기가 느는 것 등)은 넣지 않았으니 기온 숫자보다 <b>바뀌는 방향</b>과 <b>장부가 다시 맞는지</b>를 보세요. 반올림 때문에 합이 1 차이 날 수 있습니다.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* ---- 모형 (처음 상태 = 단원 열수지: 반사 30, 대기 흡수 25, 지표 흡수 45, 지표 복사 104, 대기의 창 8, 숨은열 20, 대류·전도 9, 대기→우주 62, 재복사 88) ----
+     지표: 태양 흡수 + 재복사 = 지표 복사 S + 숨은열·대류(S 에 비례, h)
+     대기: 태양 흡수 + εS + hS = 대기 방출 E,  재복사 = f·E,  우주로 = (1 − f)·E
+     지표 기온: S ∝ T⁴, S = 104 ↔ 15 ℃ */
+  var A0 = 0.30, EPS0 = 96 / 104, H = 29 / 104, F = 88 / 150, ATM_SHARE = 25 / 70, T0 = 288.15, S0 = 104;
+  function solve(alb, eps) {
+    var abs = 100 * (1 - alb), sa = abs * ATM_SHARE, ss = abs - sa;
+    var S = (ss + F * sa) / (1 + H - F * (eps + H));
+    var E = sa + (eps + H) * S, D = F * E, U = E - D;
+    var Ts = T0 * Math.pow(S / S0, 0.25) - 273.15;
+    return { refl: 100 * alb, sa: sa, ss: ss, S: S, win: (1 - eps) * S, lat: S * 20 / 104, sen: S * 9 / 104, U: U, D: D, T: Ts };
+  }
+  var base = solve(A0, EPS0);
+
+  var svg = document.getElementById("hb"), NS = "http://www.w3.org/2000/svg";
+  function mk(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+  /* 층 (viewBox 1100 × 440) */
+  mk("rect", { x: 0, y: 0, width: 1100, height: 120, fill: "#0b1020" });
+  mk("rect", { x: 0, y: 120, width: 1100, height: 230, fill: "#dbe9f7" });
+  mk("rect", { x: 0, y: 350, width: 1100, height: 90, fill: "#cfe3c5" });
+  mk("text", { x: 14, y: 405, "font-size": 22, "font-weight": 900, fill: "#2b4a1e" }, "지표");
+  mk("text", { x: 14, y: 340, "font-size": 22, "font-weight": 900, fill: "#16324f" }, "대기");
+  mk("text", { x: 1086, y: 108, "font-size": 22, "font-weight": 900, fill: "#fff", "text-anchor": "end" }, "우주");
+  var defs = mk("defs", {});
+  var COL = { sun: "#e8a100", ir: "#d9302c", lat: "#1098ad", sen: "#2f9e44" };
+  Object.keys(COL).forEach(function (k) {
+    var m = document.createElementNS(NS, "marker");
+    m.setAttribute("id", "hb-m-" + k); m.setAttribute("viewBox", "0 0 10 10"); m.setAttribute("refX", "2"); m.setAttribute("refY", "5");
+    m.setAttribute("markerWidth", "2"); m.setAttribute("markerHeight", "2"); m.setAttribute("orient", "auto-start-reverse");
+    var pth = document.createElementNS(NS, "path"); pth.setAttribute("d", "M0 0 L10 5 L0 10 Z"); pth.setAttribute("fill", COL[k]); m.appendChild(pth); defs.appendChild(m);
+  });
+  /* 화살표: x, y1 → y2 (화살촉 길이만큼 줄여 끝을 맞춘다), 이름표 높이 ly */
+  var ARROWS = [
+    { k: "in",   x: 60,   y1: 10,  y2: 120, c: "sun", name: "태양 복사", ly: 46,  v0: 100 },
+    { k: "refl", x: 190,  y1: 345, y2: 12,  c: "sun", name: "반사", pale: true, ly: 250, v0: 30 },
+    { k: "sa",   x: 285,  y1: 10,  y2: 235, c: "sun", name: "대기 흡수", ly: 170, v0: 25 },
+    { k: "ss",   x: 395,  y1: 10,  y2: 350, c: "sun", name: "지표 흡수", ly: 270, v0: 45 },
+    { k: "S",    x: 510,  y1: 350, y2: 215, c: "ir",  name: "지표 복사", ly: 290, v0: 104 },
+    { k: "win",  x: 630,  y1: 350, y2: 12,  c: "ir",  name: "대기의 창", pale: true, ly: 250, v0: 8 },
+    { k: "lat",  x: 740,  y1: 350, y2: 240, c: "lat", name: "숨은열", ly: 300, v0: 20 },
+    { k: "sen",  x: 835,  y1: 350, y2: 240, c: "sen", name: "대류·전도", ly: 300, v0: 9 },
+    { k: "U",    x: 945,  y1: 215, y2: 12,  c: "ir",  name: "대기→우주", ly: 50,  v0: 62 },
+    { k: "D",    x: 1040, y1: 215, y2: 350, c: "ir",  name: "재복사", ly: 280, v0: 88, left: true }
+  ];
+  ARROWS.forEach(function (a) {
+    a.line = mk("line", { x1: a.x, y1: a.y1, x2: a.x, y2: a.y2, stroke: COL[a.c], "stroke-linecap": "butt", "marker-end": "url(#hb-m-" + a.c + ")", opacity: a.pale ? 0.8 : 1 });
+    var off = (3 + a.v0 * 0.2) / 2 + 8, dark = a.ly < 120;
+    var lx = a.left ? a.x - off : a.x + off, anc = a.left ? "end" : "start";
+    a.lab = mk("text", { x: lx, y: a.ly, "font-size": 19, "font-weight": 900, fill: dark ? "#fff" : "#16202e", "text-anchor": anc });
+    a.lab2 = mk("text", { x: lx, y: a.ly + 28, "font-size": 27, "font-weight": 900, fill: dark ? "#ffd43b" : COL[a.c], "text-anchor": anc });
+  });
+  var $ = function (id) { return document.getElementById(id); };
+  var eps = $("eps"), alb = $("alb"), epsExact = null;
+  var ASK = {
+    base: "먼저 예상해 보세요. 지표가 받는 에너지는 들어온 햇빛 100보다 클까요, 작을까요?",
+    gh: "예상: 온실 기체가 늘면 대기의 재복사와 지표 기온은 어떻게 될까요? 대기의 창은?",
+    al: "예상: 구름·얼음이 늘어 반사율이 높아지면 지표가 받는 햇빛과 기온은 어떻게 될까요?"
+  };
+  var r = function (v) { return Math.round(v); };
+  function draw() {
+    var e = epsExact != null ? epsExact : +eps.value / 100, a = +alb.value / 100, m = solve(a, e);
+    $("epsV").textContent = (e * 100).toFixed(1).replace(/\.0$/, "") + " %";
+    $("albV").textContent = alb.value + " %";
+    var v = { "in": 100, refl: m.refl, sa: m.sa, ss: m.ss, S: m.S, win: m.win, lat: m.lat, sen: m.sen, U: m.U, D: m.D };
+    ARROWS.forEach(function (ar) {
+      var sw = 3 + v[ar.k] * 0.2, dir = ar.y2 > ar.y1 ? 1 : -1; ar.line.setAttribute("stroke-width", sw.toFixed(1)); ar.line.setAttribute("y2", (ar.y2 - dir * sw * 1.6).toFixed(1));
+      ar.lab.textContent = ar.name; ar.lab2.textContent = r(v[ar.k]);
+    });
+    $("t").textContent = m.T.toFixed(1) + " ℃";
+    var d = m.T - base.T, dt = $("dt");
+    dt.textContent = Math.abs(d) < 0.05 ? "" : (d > 0 ? "▲ " : "▼ ") + Math.abs(d).toFixed(1) + " ℃";
+    dt.className = "d " + (d > 0 ? "up" : "down");
+    $("recv").textContent = "지표가 받는 양 " + r(m.ss + m.D) + " (태양 " + r(m.ss) + " + 재복사 " + r(m.D) + ")";
+    $("lSpace").innerHTML = "받음 100 · 나감 " + r(m.refl + m.win + m.U) + " <small>(반사 " + r(m.refl) + " + 대기의 창 " + r(m.win) + " + 대기→우주 " + r(m.U) + ")</small>";
+    $("lAir").innerHTML = "받음 " + r(m.sa + m.S - m.win + m.lat + m.sen) + " <small>(태양 " + r(m.sa) + " + 지표 복사 흡수 " + r(m.S - m.win) + " + 숨은열 " + r(m.lat) + " + 대류·전도 " + r(m.sen) + ")</small> · 잃음 " + r(m.U + m.D) + " <small>(우주로 " + r(m.U) + " + 재복사 " + r(m.D) + ")</small>";
+    $("lSfc").innerHTML = "받음 " + r(m.ss + m.D) + " <small>(태양 " + r(m.ss) + " + 재복사 " + r(m.D) + ")</small> · 잃음 " + r(m.S + m.lat + m.sen) + " <small>(지표 복사 " + r(m.S) + " + 숨은열 " + r(m.lat) + " + 대류·전도 " + r(m.sen) + ")</small>";
+    var ok = function (x, y) { return Math.abs(x - y) < 0.01 ? "✓" : "✗"; };
+    $("oSpace").textContent = ok(100, m.refl + m.win + m.U);
+    $("oAir").textContent = ok(m.sa + m.S - m.win + m.lat + m.sen, m.U + m.D);
+    $("oSfc").textContent = ok(m.ss + m.D, m.S + m.lat + m.sen);
+  }
+  function preset(p) {
+    epsExact = p === "gh" ? 0.95 : EPS0; eps.value = (epsExact * 100).toFixed(1);
+    alb.value = p === "al" ? 33 : 30;
+    Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function (b) { b.classList.toggle("on", b.getAttribute("data-p") === p); });
+    $("ask").textContent = ASK[p];
+    draw();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function (b) { b.addEventListener("click", function () { preset(b.getAttribute("data-p")); }); });
+  [eps, alb].forEach(function (inp) { inp.addEventListener("input", function () { if (inp === eps) epsExact = null; Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function (b) { b.classList.remove("on"); }); draw(); }); });
+  preset("base");
+})();
+</script>
+</body>
+</html>

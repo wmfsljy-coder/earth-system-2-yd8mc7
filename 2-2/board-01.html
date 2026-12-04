@@ -19,6 +19,14 @@
   .hb.focus .arr.f { opacity: 1; }
   .ledger-strip { display: flex; gap: 28px; align-items: center; margin-top: 14px; }
   .ledger-strip .card { padding: 18px 26px; }
+/* 가상실험으로 확인 장면 (lab-01.html 로 이어짐) */
+.labq { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; word-break: keep-all; }
+.labq .card { padding: 24px 26px; }
+.labq h3 { font-size: 31px; margin: 12px 0 10px; }
+.labq p { font-size: 27px; line-height: 1.45; }
+.labq .res { color: var(--green); font-weight: 900; font-size: 28px; border-top: 3px dashed var(--line); padding-top: 12px; margin-top: 12px; }
+.labwarn { word-break: keep-all; font-size: 26px !important; color: var(--mute); margin-top: 24px !important; }
+.labgo { display: inline-block; font-size: 27px; font-weight: 900; color: #fff; background: var(--blue); padding: 12px 26px; border-radius: 14px; text-decoration: none; }
   .moon-earth { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
   .me { border-radius: 24px; padding: 26px 30px; }
   .me.moon { background: #2b2f38; color: #f1f3f5; }
@@ -361,6 +369,30 @@
   </aside>
 </section>
 
+<!-- 13+ 가상실험으로 확인 (lab-01.html) — 빈칸 없음: 학습지 번호에 영향 없음 -->
+<section class="slide" id="s-lab" data-title="가상실험으로 확인" data-part="③ 열수지">
+  <p class="kicker">③ 전 지구 평균 열수지 · 가상실험으로 확인</p>
+  <h2>장부를 흔들어 보면</h2>
+  <div class="labq">
+    <div class="card"><span class="tag">① 처음 상태</span><h3>세 곳의 장부</h3>
+      <p>예상: 지표가 받는 양은 100보다 클까?</p>
+      <p class="res" data-step="1">대기권 밖 · 대기 · 지표 모두 ✓<br>지표가 받는 양 133<br>(태양 45 + 재복사 88)</p></div>
+    <div class="card"><span class="tag blue">② 온실 기체 늘리기</span><h3>지표 복사 흡수 92 → 95 %</h3>
+      <p>예상: 재복사와 지표 기온은? 대기의 창은?</p>
+      <p class="res" data-step="2">기온 15.0 → 17.0 ℃<br>재복사 88 → 92<br>대기의 창 8 → 5</p></div>
+    <div class="card"><span class="tag red">③ 반사율 높이기</span><h3>반사율 30 → 33 %</h3>
+      <p>예상: 구름 · 얼음이 늘면 지표 기온은?</p>
+      <p class="res" data-step="3">기온 15.0 → 11.9 ℃<br>지표가 받는 양 133 → 127</p></div>
+  </div>
+  <p class="labwarn" data-step="3">조건을 바꿔도 세 곳의 장부는 새 평형에서 다시 맞는다. 바뀌는 것은 평형 온도.</p>
+  <p><a class="labgo" href="lab-01.html" target="_blank" rel="noopener">가상실험 「열수지 장부를 흔들어 보기」 열기 ↗</a></p>
+  <aside class="script">
+    <p>칠판에서 맞춘 장부를 가상실험으로 흔들어 봅니다. 아래 단추로 가상실험 화면을 열고, 카드마다 결과를 열기 전에 먼저 예상을 손으로 들게 합니다.</p>
+    <p data-at="1">처음 상태. 오른쪽 장부 세 줄이 모두 ✓입니다. 지표가 받는 양은 133으로 들어온 햇빛 100보다 큽니다. 대기의 재복사 88 덕분이에요.</p>
+    <p data-at="2">‘온실 기체 늘리기’를 누릅니다. 대기가 지표 복사를 더 많이 흡수해 대기의 창은 8 → 5로 줄고, 재복사는 88 → 92로 늘어 지표 기온이 15.0 → 17.0 ℃가 됩니다. 장부는 다시 ✓입니다.</p>
+    <p data-at="3">‘반사율 높이기’. 반사율 33 %에서 지표 기온 11.9 ℃. 구름이나 얼음이 늘면 지표에 닿는 햇빛이 줄어 식습니다. 가상실험은 되먹임을 뺀 단순 모형이라 숫자보다 방향을 보게 합니다. 남은 시간에는 학생이 슬라이더를 직접 움직여 보게 해도 됩니다.</p>
+  </aside>
+</section>
 <!-- 14 위도별 -->
 <section class="slide" id="s-lat" data-title="그런데 위도별로는?" data-part="③ 열수지">
   <p class="kicker">③ 전 지구 평균 열수지 · 다음 차시와 잇기</p>

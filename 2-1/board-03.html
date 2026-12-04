@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 해일 (지구시스템과학 Ⅱ-1 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .lines p { margin-bottom: 12px; }
+  table.ledger.calc td, table.ledger.calc th { font-size: 27px; padding: 10px 14px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { text-align: center; min-height: 250px; }
+  .three .ic { font-size: 64px; }
+  .three b.nm { display: block; font-size: 40px; margin: 8px 0; }
+  .three p { font-size: 24px; color: var(--mute); }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="해저가 솟아 바닷물 전체가 들리고, 낮고 넓은 물결이 해안 쪽으로 가며 높아진다">
+      <defs>
+        <linearGradient id="cv3-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c7ed6"/><stop offset="1" stop-color="#0b2f57"/></linearGradient>
+        <linearGradient id="cv3-rock" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b5b4b"/><stop offset="1" stop-color="#3b2f25"/></linearGradient>
+      </defs>
+      <path d="M0 200 Q200 200 300 185 Q400 200 1000 200 Q1150 200 1250 170 Q1320 120 1360 200 L1360 330 L0 470 Z" fill="url(#cv3-sea)"/>
+      <path d="M0 470 L350 430 Q420 400 470 420 L900 400 L1250 300 L1360 200 L1600 160 L1600 520 L0 520 Z" fill="url(#cv3-rock)"/>
+      <path d="M1360 200 L1600 160 L1600 230 L1360 260 Z" fill="#8a9a5b"/>
+      <path d="M340 460 L560 380" stroke="#ffd43b" stroke-width="4" stroke-dasharray="10 7"/>
+      <g fill="#ffd43b"><path d="M410 380 l10 -24 l10 24 Z"/><path d="M470 360 l10 -24 l10 24 Z"/></g>
+      <text x="300" y="160" fill="#e7f5ff" font-size="24" font-weight="900" text-anchor="middle">먼바다: 1 m도 안 되는 물결</text>
+      <text x="1240" y="110" fill="#ffc9c9" font-size="24" font-weight="900" text-anchor="middle">해안: 높이 솟는다</text>
+      <text x="450" y="500" fill="#ffe066" font-size="22" font-weight="900" text-anchor="middle">해저 지진</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 해일 높이와 지층 두께는 과장했습니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구시스템과학 · Ⅱ-1 해수의 운동 · 03</p>
+    <h1>해일</h1>
+    <p class="sub" data-step="1">먼바다의 1 m 물결이 왜 해안을 덮칠까, 그리고 몇 분이 남았을까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 원인이 전혀 다른 두 해일, 지진 해일과 폭풍 해일을 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">'몇 분'이 오늘의 핵심 숫자라고만 말해 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="2011년 3월 11일" data-part="도입">
+  <p class="kicker">도입 · 지진 해일 경보실</p>
+  <h2>"몇 분 안에 대피하십시오"</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>2011년 3월 11일 14시 46분, 일본 도호쿠 앞바다에서 <b>규모 9.0</b>의 해저 지진이 일어났습니다.</p>
+      <table class="ledger mt">
+        <tr><td>진원 (수업용 가상 단면)</td><td class="v">해안에서 약 212 km</td></tr>
+        <tr><td>먼바다 파고</td><td class="v">약 1 m 이하</td></tr>
+        <tr><td>파장</td><td class="v">100 km 이상</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>먼바다(수심 5,000 m)의 배는?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 수십 m 높이의 물벽이 지나간다</div>
+        <div class="opt">㉡ 거의 알아채지 못한 채 지나간다</div>
+        <div class="opt">㉢ 물이 사라진 듯 배가 멈춰 선다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지진파는 이미 도착했습니다. 이제 물이 옵니다. 대피 방송에 넣을 숫자는 단 하나, 몇 분이에요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>지진 해일</b><span>해저가 갑자기 움직여 바닷물 전체가 들렸다 내려앉는 해일</span></div>
+    <div class="card"><b>폭풍 해일</b><span>태풍·저기압이 해수면을 밀어 올리는 해일</span></div>
+    <div class="card"><b>천해파 속도</b><span>v = √(gh), 수심이 정한다</span></div>
+    <div class="card"><b>기압 효과</b><span>기압이 낮아지면 해수면이 올라간다</span></div>
+    <div class="card"><b>대처 방안</b><span>원인에 따라 다른 대비와 대피</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~12번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 지진 해일의 발생 -->
+<section class="slide" id="s-origin" data-title="해저가 솟으면 바닷물 전체가" data-part="① 지진 해일">
+  <p class="kicker">① 지진 해일 · 어떻게 생기나</p>
+  <h2>해저가 솟으면 바닷물 전체가 들린다</h2>
+  <svg class="graph" viewBox="0 0 1400 360" width="1400" height="360" aria-label="해저가 솟기 전과 솟은 뒤: 그 위 바닷물 전체가 들려 수면이 넓게 볼록해진다">
+    <defs>
+      <linearGradient id="og-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#74c0fc"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+      <linearGradient id="og-rock" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8d7b68"/><stop offset="1" stop-color="#4e3f31"/></linearGradient>
+      <marker id="og-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#d9302c"/></marker>
+    </defs>
+    <text x="330" y="30" font-size="23" font-weight="900" fill="#161b28" text-anchor="middle">지진 전</text>
+    <rect x="0" y="60" width="660" height="210" fill="url(#og-sea)"/>
+    <rect x="0" y="270" width="660" height="90" fill="url(#og-rock)"/>
+    <line x1="0" y1="60" x2="660" y2="60" stroke="#0b3d6e" stroke-width="4"/>
+    <g data-step="1">
+      <text x="1070" y="30" font-size="23" font-weight="900" fill="#161b28" text-anchor="middle">지진 직후</text>
+      <path d="M740 60 Q900 60 1000 42 Q1070 34 1140 42 Q1240 60 1400 60 L1400 270 L1140 270 L1120 220 L1020 220 L1000 270 L740 270 Z" fill="url(#og-sea)"/>
+      <path d="M740 270 L1000 270 L1020 220 L1120 220 L1140 270 L1400 270 L1400 360 L740 360 Z" fill="url(#og-rock)"/>
+      <path d="M740 60 Q900 60 1000 42 Q1070 34 1140 42 Q1240 60 1400 60" fill="none" stroke="#0b3d6e" stroke-width="4"/>
+      <line x1="1070" y1="300" x2="1070" y2="235" stroke="#d9302c" stroke-width="8" marker-end="url(#og-a)"/>
+      <line x1="1070" y1="200" x2="1070" y2="70" stroke="#d9302c" stroke-width="5" stroke-dasharray="10 6" marker-end="url(#og-a)"/>
+      <text x="1090" y="160" font-size="21" font-weight="900" fill="#fff">물기둥 전체가 들린다</text>
+    </g>
+    <text x="1395" y="352" font-size="16" fill="#fff" text-anchor="end">⚠ 솟은 높이는 과장</text>
+  </svg>
+  <div class="cols" style="margin-top:14px">
+    <p data-step="2">해저 지진·화산 폭발·해저 산사태로 바닥이 갑자기 움직여 생기는 해일 → <b class="blank" data-n="1" data-step="2">지진 해일</b></p>
+    <p data-step="3">먼바다 파고 약 1 m 이하, 파장 <b>100 km 이상</b> → 배 위에서는 거의 알아채지 못한다</p>
+  </div>
+  <aside class="script">
+    <p>바람이 만드는 파도는 수면만 흔들립니다. 지진 해일은 다릅니다.</p>
+    <p data-at="1">섭입대에서 큰 지진이 일어나 해저가 솟으면 그 위의 바닷물이 바닥부터 수면까지 통째로 들려요.</p>
+    <p data-at="2">빈칸 1번, 지진 해일. 화산 폭발이나 해저 산사태도 같은 일을 합니다.</p>
+    <p data-at="3">첫 추리로 돌아가면, 먼바다에서는 높이 1 m도 안 되는데 파장이 100 km가 넘습니다. 배는 거의 느끼지 못해요. ㉡입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 어디서나 천해파 -->
+<section class="slide" id="s-shallow" data-title="태평양 한복판도 얕은 바다" data-part="① 지진 해일">
+  <p class="kicker">① 지진 해일 · 파장과 수심을 비교하면</p>
+  <h2>태평양 한복판도 '얕은 바다'다</h2>
+  <svg class="graph" viewBox="0 0 1400 250" width="1400" height="250" aria-label="파장 100 킬로미터에 비해 수심 4 킬로미터는 아주 얕다는 것을 같은 비율로 그린 그림">
+    <rect x="50" y="60" width="1300" height="52" fill="#1c7ed6"/>
+    <line x1="50" y1="60" x2="1350" y2="60" stroke="#0b3d6e" stroke-width="3"/>
+    <rect x="50" y="112" width="1300" height="20" fill="#8d7b68"/>
+    <path d="M50 160 H1350" stroke="#161b28" stroke-width="3"/><path d="M50 150 V170 M1350 150 V170" stroke="#161b28" stroke-width="3"/>
+    <text x="700" y="200" font-size="25" font-weight="900" fill="#161b28" text-anchor="middle">파장 100 km</text>
+    <text x="50" y="45" font-size="22" font-weight="900" fill="#d9302c">수심 4 km (같은 비율이면 이 정도 두께)</text>
+    <text x="1350" y="240" font-size="17" fill="#5f6b80" text-anchor="end">가로·세로 같은 비율</text>
+  </svg>
+  <div class="lines mt">
+    <p data-step="1">파장의 1/20 = 100 km ÷ 20 = <b>5 km</b> &gt; 대양 수심 약 4 km</p>
+    <p data-step="2" class="big">→ 지진 해일은 어디서나 <b class="blank" data-n="2" data-step="2">천해파</b></p>
+    <p data-step="3" class="big">v = √(gh) → 속도는 오직 <b class="blank" data-n="3" data-step="3">수심</b>이 정한다</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간 기준을 떠올려 봅시다. 수심이 파장의 1/20보다 얕으면 천해파였죠.</p>
+    <p data-at="1">파장 100 km의 1/20은 5 km. 태평양 평균 수심 4 km보다 깊습니다. 그림처럼 같은 비율로 그리면 대양은 얇은 막이에요.</p>
+    <p data-at="2">빈칸 2번, 지진 해일은 먼바다에서도 천해파입니다.</p>
+    <p data-at="3">그래서 속도는 √(gh), 빈칸 3번, 수심만이 정합니다.</p>
+  </aside>
+</section>
+
+<!-- 6 수심별 속도 -->
+<section class="slide" id="s-speed" data-title="수심별 지진 해일의 속도" data-part="① 지진 해일">
+  <p class="kicker">① 지진 해일 · v = √(gh) 에 넣어 보면</p>
+  <h2>깊은 바다에서는 제트 여객기만큼 빠르다</h2>
+  <svg class="graph" viewBox="0 0 1400 440" width="1400" height="440" aria-label="수심 4000, 1000, 100, 10 미터에서 지진 해일의 속도 막대그래프">
+    <defs><linearGradient id="sp3-bar" x1="0" x2="1"><stop offset="0" stop-color="#1864ab"/><stop offset="1" stop-color="#4dabf7"/></linearGradient></defs>
+    <g font-size="26" font-weight="900" fill="#161b28" text-anchor="end">
+      <text x="230" y="78">수심 4,000 m</text><text x="230" y="178">1,000 m</text><text x="230" y="278">100 m</text><text x="230" y="378">10 m</text>
+    </g>
+    <g data-step="1"><rect x="250" y="40" width="1000" height="56" rx="10" fill="url(#sp3-bar)"/><text x="1240" y="78" font-size="26" font-weight="900" fill="#fff" text-anchor="end">198 m/s</text></g>
+    <g data-step="1"><rect x="250" y="140" width="500" height="56" rx="10" fill="url(#sp3-bar)"/><text x="770" y="178" font-size="26" font-weight="900" fill="#161b28">99 m/s ≈ 356 km/h</text></g>
+    <g data-step="2"><rect x="250" y="240" width="158" height="56" rx="10" fill="url(#sp3-bar)"/><text x="428" y="278" font-size="26" font-weight="900" fill="#161b28">31 m/s ≈ 113 km/h (자동차)</text></g>
+    <g data-step="2"><rect x="250" y="340" width="50" height="56" rx="10" fill="url(#sp3-bar)"/><text x="320" y="378" font-size="26" font-weight="900" fill="#161b28">9.9 m/s ≈ 36 km/h</text></g>
+    <text x="1250" y="430" font-size="18" fill="#5f6b80" text-anchor="end">g = 9.8 m/s² · 막대 길이 ∝ 속도</text>
+  </svg>
+  <p class="big" data-step="1">수심 4,000 m: 약 <b class="blank" data-n="4" data-step="1">710</b> km/h (제트 여객기 정도)</p>
+  <p class="small" data-step="2">수심 약 3,900 m보다 깊으면 시속 700 km보다 빠르고, 약 80 m보다 얕으면 시속 100 km보다 느리다</p>
+  <aside class="script">
+    <p>수심을 넣어 속도를 구해 봅시다.</p>
+    <p data-at="1">수심 4,000 m에서 √(9.8 × 4000) ≈ 198 m/s, 시속으로 빈칸 4번, 약 710 km. 제트 여객기 정도예요. 1,000 m에서는 그 절반입니다.</p>
+    <p data-at="2">해안 가까이 100 m에서는 자동차 정도, 10 m에서는 사람이 뛰는 것보다 조금 빠른 정도로 느려집니다. 단원 화면 미션의 두 기준이 여기 있어요.</p>
+  </aside>
+</section>
+
+<!-- 7 26분 계산 -->
+<section class="slide soft" id="s-26" data-title="해안까지 몇 분?" data-part="② 도달 시각">
+  <p class="kicker">② 해안 도달 시각 · 구간마다 따로 구해 더한다</p>
+  <h2>진원에서 해안까지 몇 분?</h2>
+  <svg class="graph" viewBox="0 0 1400 170" width="1400" height="170" aria-label="진원에서 해안까지 심해, 대륙 사면, 대륙붕 세 구간의 단면">
+    <defs><linearGradient id="t3-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#1864ab"/></linearGradient></defs>
+    <rect x="0" y="20" width="1400" height="130" fill="url(#t3-sea)"/>
+    <path d="M0 150 L990 150 L1320 40 L1400 30 L1400 170 L0 170 Z" fill="#8d7b68"/>
+    <path d="M990 150 L1320 40" stroke="#5b4636" stroke-width="2"/>
+    <line x1="990" y1="20" x2="990" y2="150" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/><line x1="1320" y1="20" x2="1320" y2="40" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>
+    <g font-size="23" font-weight="900" fill="#fff" text-anchor="middle"><text x="495" y="70">A 심해 150 km</text><text x="1155" y="70">B 50 km</text><text x="1360" y="18" fill="#161b28" font-size="18">C 12 km</text></g>
+    <circle cx="20" cy="150" r="10" fill="#ffd43b"/><text x="40" y="140" font-size="20" font-weight="900" fill="#fff">진원</text>
+    <text x="1395" y="165" font-size="15" fill="#fff" text-anchor="end">⚠ 수심 과장</text>
+  </svg>
+  <table class="ledger calc mt" style="background:#fff;border-radius:16px;overflow:hidden">
+    <tr><th>구간</th><th>거리</th><th>평균 수심</th><th>속도 √(gh)</th><th>걸리는 시간</th></tr>
+    <tr><td>A 심해</td><td class="v">150 km</td><td class="v">5,000 m</td><td class="v" data-step="1">221 m/s</td><td class="v" data-step="1">약 11.3분</td></tr>
+    <tr><td>B 대륙 사면</td><td class="v">50 km</td><td class="v">1,000 m</td><td class="v" data-step="2">99 m/s</td><td class="v" data-step="2">약 8.4분</td></tr>
+    <tr><td>C 대륙붕</td><td class="v">12 km</td><td class="v">100 m</td><td class="v" data-step="3">31 m/s</td><td class="v" data-step="3">약 6.4분</td></tr>
+    <tr class="sum" data-step="4"><td>합</td><td class="v">212 km</td><td></td><td></td><td class="v">약 <b class="blank" data-n="5" data-step="4">26</b>분</td></tr>
+  </table>
+  <aside class="script">
+    <p>진원에서 해안까지 수심이 계단처럼 달라집니다. 구간마다 속도가 다르니 시간을 따로 구해 더해야 해요. 시간 = 거리 ÷ 속도.</p>
+    <p data-at="1">A 구간, 수심 5,000 m면 221 m/s. 150,000 m ÷ 221 ≈ 678초, 약 11.3분.</p>
+    <p data-at="2">B 구간, 99 m/s로 50 km, 약 8.4분.</p>
+    <p data-at="3">C 구간, 거리는 12 km로 짧지만 31 m/s로 느려서 6.4분이나 걸립니다.</p>
+    <p data-at="4">더하면 빈칸 5번, 약 26분. 이야기 제목이 「26분」인 까닭입니다. 실제 도호쿠 지진 해일도 30분 안팎에 첫 큰 물결이 닿았어요.</p>
+  </aside>
+</section>
+
+<!-- 8 해안에서 높아지는 까닭 -->
+<section class="slide" id="s-grow" data-title="해안에서 솟아오르는 까닭" data-part="② 도달 시각">
+  <p class="kicker">② 해안 도달 · 느려지면서 높아진다</p>
+  <h2>해안 가까이에서 물이 솟아오른다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="수심이 얕아질수록 해일의 앞부분이 느려져 뒤가 따라붙고 높이가 커진다">
+    <defs><linearGradient id="gr-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#74c0fc"/><stop offset="1" stop-color="#1864ab"/></linearGradient>
+      <marker id="gr-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker></defs>
+    <path d="M0 150 Q250 140 500 150 Q760 150 900 120 Q1050 60 1150 120 Q1200 150 1260 160 L1260 330 L0 330 Z" fill="url(#gr-sea)"/>
+    <path d="M0 330 L700 330 L1100 250 L1260 160 L1400 140 L1400 330 Z" fill="#8d7b68"/>
+    <path d="M1260 160 L1400 140 L1400 180 Z" fill="#8a9a5b"/>
+    <g data-step="1"><line x1="150" y1="100" x2="380" y2="100" stroke="#161b28" stroke-width="10" marker-end="url(#gr-a)"/><text x="265" y="85" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">빠르다 · 낮다</text></g>
+    <g data-step="2"><line x1="960" y1="40" x2="1050" y2="40" stroke="#161b28" stroke-width="5" marker-end="url(#gr-a)"/><text x="1005" y="28" font-size="22" font-weight="900" fill="#d9302c" text-anchor="middle">느리다 · 높다</text></g>
+    <text x="1395" y="322" font-size="16" fill="#fff" text-anchor="end">⚠ 높이는 크게 과장</text>
+  </svg>
+  <p class="big center mt" data-step="2">속도가 줄면 그 에너지가 위로 쌓여 파고가 급격히 <b class="blank" data-n="6" data-step="2">커진다</b></p>
+  <p class="small center" data-step="3">실제 지진 해일은 말려 부서지는 파도보다 빠르게 차오르는 물에 가깝다 → 몇 분 안에 높은 곳으로</p>
+  <aside class="script">
+    <p>먼바다에서 1 m도 안 되던 물결이 왜 해안을 덮칠까요?</p>
+    <p data-at="1">먼바다에서는 빠르고 낮습니다.</p>
+    <p data-at="2">해안에 가까워져 수심이 얕아지면 앞부분이 느려지고 뒤가 따라붙습니다. 그 에너지가 위로 쌓여 파고가 빈칸 6번, 급격히 커져요. 지난 시간 천수 효과와 같은 원리입니다.</p>
+    <p data-at="3">서핑 파도처럼 말리는 게 아니라 바닷물 전체가 빠르게 차오른다는 점을 꼭 말해 줍니다. 그래서 '물이 빠지는 걸 보고 나서'가 아니라 경보가 나면 바로 대피해야 합니다.</p>
+  </aside>
+</section>
+
+<!-- 9 폭풍 해일 -->
+<section class="slide" id="s-storm" data-title="폭풍 해일의 세 가지 원인" data-part="③ 폭풍 해일">
+  <p class="kicker">③ 폭풍 해일 · 지진 없이도 바다가 넘친다</p>
+  <h2>세 가지가 한꺼번에 겹치면</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">🌀</div><b class="nm">낮은 <b class="blank" data-n="7" data-step="1">기압</b></b><p>해수면을 빨아올린다</p></div>
+    <div class="card" data-step="2"><div class="ic">💨</div><b class="nm">강한 <b class="blank" data-n="8" data-step="2">바람</b></b><p>해안 쪽으로 물을 밀어붙인다</p></div>
+    <div class="card" data-step="3"><div class="ic">🌕</div><b class="nm"><b class="blank" data-n="9" data-step="3">만조</b></b><p>원래 바닷물이 높은 때</p></div>
+  </div>
+  <p class="big center mt" data-step="4">기압이 1 hPa 낮아지면 해수면은 약 <b class="blank" data-n="10" data-step="4">1 cm</b> 올라간다</p>
+  <p class="small center" data-step="4">기압만으로 1 m를 올리려면 평소보다 약 100 hPa 낮아야 한다 → 혼자서는 방조제를 넘기 어렵다</p>
+  <aside class="script">
+    <p>해일에는 다른 종류가 하나 더 있습니다. 2003년 태풍 매미 때 마산만의 바닷물이 시가지 안쪽까지 밀려들었어요. 지진은 없었습니다.</p>
+    <p data-at="1">첫째, 태풍 중심의 낮은 기압. 누르는 공기가 가벼워지니 해수면이 올라갑니다. 빈칸 7번.</p>
+    <p data-at="2">둘째, 해안 쪽으로 부는 강한 바람이 물을 밀어붙입니다. 빈칸 8번.</p>
+    <p data-at="3">셋째, 그때가 하루 중 바닷물이 가장 높은 만조라면? 빈칸 9번.</p>
+    <p data-at="4">기압 효과는 1 hPa에 약 1 cm, 빈칸 10번. 기압만으로는 1 m 올리기도 어렵습니다. 세 가지가 겹쳐야 방조제를 넘어요.</p>
+  </aside>
+</section>
+
+<!-- 10 매미 -->
+<section class="slide soft" id="s-maemi" data-title="2003년 태풍 매미와 마산만" data-part="③ 폭풍 해일">
+  <p class="kicker">③ 폭풍 해일 · 우리 동네 진해·마산에서는</p>
+  <h2>2003년 태풍 매미, 마산만</h2>
+  <div class="cols w46" style="align-items:center">
+    <svg viewBox="0 0 520 470" width="520" height="470" aria-label="마산항 최고 해수면 약 4.3 미터 가운데 폭풍 해일고 약 2.3 미터와 나머지 조석 몫을 쌓은 막대">
+      <g stroke="#d5dbe6" stroke-width="2"><line x1="90" y1="420" x2="500" y2="420"/><line x1="90" y1="320" x2="500" y2="320"/><line x1="90" y1="220" x2="500" y2="220"/><line x1="90" y1="120" x2="500" y2="120"/></g>
+      <g font-size="21" font-weight="800" fill="#5f6b80" text-anchor="end"><text x="80" y="427">0 m</text><text x="80" y="327">1</text><text x="80" y="227">2</text><text x="80" y="127">3</text><text x="80" y="27">4</text></g>
+      <rect x="180" y="190" width="160" height="230" fill="#1462d8" data-step="1"/>
+      <text x="260" y="315" font-size="24" font-weight="900" fill="#fff" text-anchor="middle" data-step="1">해일고</text>
+      <text x="260" y="345" font-size="24" font-weight="900" fill="#fff" text-anchor="middle" data-step="1">약 2.3 m</text>
+      <rect x="180" y="88" width="160" height="102" fill="#74c0fc" data-step="2"/>
+      <text x="260" y="148" font-size="22" font-weight="900" fill="#0b3d6e" text-anchor="middle" data-step="2">조석 몫</text>
+      <g data-step="2"><line x1="160" y1="88" x2="470" y2="88" stroke="#d9302c" stroke-width="4" stroke-dasharray="10 6"/><text x="175" y="72" font-size="22" font-weight="900" fill="#d9302c">최고 해수면 약 4.3 m</text></g>
+    </svg>
+    <div class="lines">
+      <p data-step="1">기압과 바람이 올린 높이(마산항 폭풍 해일고): 약 <b>2.3 m</b></p>
+      <p data-step="2">조석과 겹쳐 검조소 최고 해수면: 약 <b>432 cm</b></p>
+      <p data-step="3">좁고 긴 만 안쪽의 마산 시가지가 잠기고, 진해에서도 학교 급식 시설이 물에 잠겼다</p>
+      <p data-step="3" class="small">같은 태풍이 간조 무렵에 왔다면 어땠을까?</p>
+    </div>
+  </div>
+  <p class="note">출처: 한국해양과학기술원 논문(마산항 해일고) · 서인호·신승식(2013) 한국항만경제학회지 29(4)</p>
+  <aside class="script">
+    <p>우리 동네 이야기입니다. 매미는 2003년 9월 12일 밤 남해안에 상륙했습니다.</p>
+    <p data-at="1">기압과 바람이 올린 높이, 해일고는 마산항에서 약 2.3 m.</p>
+    <p data-at="2">그런데 기록된 최고 해수면은 약 4.3 m. 그 차이는 무엇이 만들었을까요? 조석, 그날 바닷물이 원래 높았던 몫입니다.</p>
+    <p data-at="3">좁고 긴 만 안쪽으로 물이 몰려 피해가 전국에서 가장 컸습니다. 간조 무렵이었다면 어땠을지 짝과 한 문장으로 이야기하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 비교·대처 -->
+<section class="slide" id="s-compare" data-title="두 해일 비교와 대처" data-part="③ 폭풍 해일">
+  <p class="kicker">④ 같은 '해일', 다른 사건 · 대처 방안</p>
+  <h2>원인이 다르면 대처도 다르다</h2>
+  <table class="ledger" style="font-size:26px">
+    <tr><th></th><th style="width:40%">지진 해일</th><th style="width:40%">폭풍 해일</th></tr>
+    <tr><td><b>원인</b></td><td>해저 지진·화산·해저 산사태</td><td>낮은 기압 + 강한 바람 (+ 만조)</td></tr>
+    <tr data-step="1"><td><b>미리 알 시간</b></td><td>지진 뒤 수십 분 안팎</td><td>태풍 예보로 며칠 전부터</td></tr>
+    <tr data-step="2"><td><b>대처</b></td><td>경보가 나면 바로 <b class="blank" data-n="11" data-step="2">높은 곳</b>으로 대피</td><td>만조 시각 확인, <b class="blank" data-n="12" data-step="3">방조제</b>·수문 점검, 저지대 대피</td></tr>
+    <tr data-step="4"><td><b>둘 다</b></td><td colspan="2">경보 체계, 대피 경로·대피소 미리 알아 두기, 해안 저지대 건물 대비</td></tr>
+  </table>
+  <aside class="script">
+    <p>같은 '해일'이라는 이름이지만 원인이 전혀 다릅니다.</p>
+    <p data-at="1">지진 해일은 남은 시간이 수십 분, 폭풍 해일은 태풍 예보로 며칠 전에 압니다.</p>
+    <p data-at="2">지진 해일은 계산할 시간도 없습니다. 경보가 나면 바로 빈칸 11번, 높은 곳으로. 멀리보다 높이가 먼저예요.</p>
+    <p data-at="3">폭풍 해일은 만조 시각과 겹치는지 보고, 빈칸 12번, 방조제와 수문을 미리 점검합니다.</p>
+    <p data-at="4">둘 다에 쓰이는 대비도 짚어 줍니다. 단원 화면 마지막 미션이 이 분류예요.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 먼바다의 배" data-part="③ 폭풍 해일">
+  <p class="kicker">확인</p>
+  <h2>지진 해일이 해안에서 더 위험해지는 까닭은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 해안에 가까울수록 속도가 빨라지기 때문</div>
+    <div class="opt right" data-step="1">② 수심이 얕아지며 느려지고 그 에너지가 위로 쌓이기 때문</div>
+    <div class="opt wrong" data-step="1">③ 해안에서 바람이 더해지기 때문</div>
+    <div class="opt wrong" data-step="1">④ 해안에서 파장이 길어지기 때문</div>
+  </div>
+  <p class="why mt" data-step="2">천해파인 지진 해일은 v = √(gh)로 수심이 얕을수록 느려집니다. 뒤따르는 물이 따라붙으며 파장은 짧아지고 파고가 급격히 커집니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ①은 흔한 오개념이니 속도 막대를 다시 보여 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>같은 '해일'이라는 이름, 전혀 다른 두 사건</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>지진 해일</b>: 해저가 갑자기 움직여 바닷물 전체가 들렸다 내려앉으며 생긴다. 파장 수십~수백 km</li>
+    <li data-k="2" data-step="2">어디서나 천해파 → <b>v = √(gh)</b>. 먼바다에서는 빠르고 낮지만, 해안에서 느려지며 급격히 높아진다</li>
+    <li data-k="3" data-step="3"><b>폭풍 해일</b>: 낮은 기압(1 hPa에 약 1 cm) + 해안으로 부는 강한 바람, 만조와 겹치면 방조제를 넘는다</li>
+    <li data-k="4" data-step="4">지진 해일은 바로 높은 곳으로, 폭풍 해일은 예보·만조 시각·방조제로 대비한다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 평균 수심 1,000 m인 구간 50 km를 지진 해일이 지나는 데 걸리는 시간은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 약 2분</div>
+        <div class="opt right" data-step="1">㉡ 약 8분</div>
+        <div class="opt wrong" data-step="1">㉢ 약 30분</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 폭풍 해일의 원인이 <u>아닌</u> 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 낮은 기압</div>
+        <div class="opt wrong" data-step="2">㉡ 해안으로 부는 강한 바람</div>
+        <div class="opt right" data-step="2">㉢ 해저 지진</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 √(9.8 × 1000) ≈ 99 m/s, 50,000 ÷ 99 ≈ 505초, 약 8분. ㉡.</p>
+    <p data-at="2">2번은 ㉢. 해저 지진은 지진 해일의 원인입니다.</p>
+  </aside>
+</section>
+
+<!-- 15 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ③ 「26분」</h2>
+  <div class="cols">
+    <div class="card"><h3>해일을 직접 보내 보세요</h3><p>수심별 속도, 해안 도달 시각, 방조제를 갓 넘는 폭풍 해일 조건, 대처 방안 분류 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 바다가 갈라지는 날</h3><p>달과 태양이 만드는 조석으로 진도 바닷길이 열리는 날과 시각을 찾습니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ③을 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 해파의 발생과 전파 (지구시스템과학 Ⅱ-1 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .graph { display: block; margin: 0 auto; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt { font-size: 26px; padding: 14px 22px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .three .card { min-height: 300px; text-align: center; }
+  .three .ic { font-size: 72px; }
+  .three b.nm { display: block; font-size: 40px; margin: 10px 0; }
+  .three p { font-size: 25px; color: var(--mute); }
+  .eq { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.6; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="왼쪽 먼바다 폭풍 아래 거친 파도가 오른쪽으로 갈수록 고르고 긴 너울이 되어 해변에 닿는다">
+      <defs>
+        <linearGradient id="cv2-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c7ed6"/><stop offset="1" stop-color="#0b2f57"/></linearGradient>
+        <radialGradient id="cv2-cl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#868e96"/><stop offset="1" stop-color="#343a40"/></radialGradient>
+      </defs>
+      <ellipse cx="250" cy="110" rx="230" ry="80" fill="url(#cv2-cl)"/>
+      <g stroke="#a5d8ff" stroke-width="3" opacity=".7"><line x1="160" y1="200" x2="140" y2="260"/><line x1="230" y1="200" x2="210" y2="260"/><line x1="300" y1="200" x2="280" y2="260"/></g>
+      <path d="M0 330 l25 -28 l25 28 l25 -34 l25 34 l25 -24 l25 24 l25 -36 l25 36 l25 -26 l25 26 l25 -32 l25 32 l25 -22 l25 22 L400 330 L400 520 L0 520 Z" fill="url(#cv2-sea)"/>
+      <path d="M400 330 Q470 300 540 330 T680 330 T820 330 T960 330 T1100 330 T1240 330 L1240 520 L400 520 Z" fill="url(#cv2-sea)"/>
+      <path d="M1240 330 Q1290 300 1330 330 Q1360 260 1400 300 Q1380 320 1420 340 L1600 420 L1600 520 L1240 520 Z" fill="url(#cv2-sea)"/>
+      <path d="M1240 520 L1600 400 L1600 520 Z" fill="#e9d8a6"/>
+      <text x="200" y="300" fill="#e7f5ff" font-size="24" font-weight="900" text-anchor="middle">먼바다 폭풍</text>
+      <text x="820" y="300" fill="#e7f5ff" font-size="24" font-weight="900" text-anchor="middle">수천 km를 건너는 너울</text>
+      <text x="1470" y="380" fill="#fff3bf" font-size="24" font-weight="900" text-anchor="middle">해변</text>
+      <text x="1560" y="24" fill="#7b8598" font-size="17" text-anchor="end">⚠ 거리와 파도 높이는 실제 비율이 아닙니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">지구시스템과학 · Ⅱ-1 해수의 운동 · 02</p>
+    <h1>해파의 발생과 전파</h1>
+    <p class="sub" data-step="1">바람 한 점 없는 해변에, 사흘 뒤 파도는 어디서 올까</p>
+  </div>
+  <aside class="script">
+    <p>오늘은 파도가 어떻게 생기고, 먼바다를 건너, 해안에서 어떻게 부서지는지 따라갑니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">1944년 노르망디 상륙작전에서 처음 쓰인 파도 예보법이 오늘의 출발점이라는 것만 짧게 말해 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="사흘 뒤의 파도" data-part="도입">
+  <p class="kicker">도입 · 서핑 대회 예보관</p>
+  <h2>바람이 없는데 파도가 올까</h2>
+  <div class="cols w64">
+    <div class="card">
+      <table class="ledger">
+        <tr><td>대회장 (오늘)</td><td class="v">풍속 1 m/s · 파고 0.2 m</td></tr>
+        <tr><td>3,600 km 떨어진 북태평양</td><td class="v">큰 저기압 · 강풍 지속</td></tr>
+        <tr><td>대회 규정</td><td class="v">파고 2.0~2.5 m</td></tr>
+        <tr><td>대회 시작</td><td class="v">지금부터 48시간 뒤</td></tr>
+      </table>
+    </div>
+    <div class="card yel">
+      <h3>사흘 뒤 파도는 어디서 올까?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 그날 아침 대회장의 바람이 만든다</div>
+        <div class="opt">㉡ 먼바다 강풍이 만든 파도가 건너온다</div>
+        <div class="opt">㉢ 밀물과 썰물이 파도를 만든다</div>
+      </div>
+      <p class="small mt" data-step="1">손을 들어 골라 보고, 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>서핑 대회를 사흘 앞둔 아침, 대회장 앞바다는 거울처럼 잔잔합니다. 주최 측은 대회를 미룰지 오늘 정해야 해요.</p>
+    <p data-at="1">손을 들게 하고 까닭을 묻습니다. 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>풍랑과 너울</b><span>바람 속에서 자라는 파도와, 바람을 벗어나 달리는 파도</span></div>
+    <div class="card"><b>취송 거리</b><span>바람이 같은 방향으로 불어 간 거리</span></div>
+    <div class="card"><b>심해파</b><span>수심이 파장의 1/2보다 깊은 곳의 파도</span></div>
+    <div class="card"><b>천해파</b><span>수심이 파장의 1/20보다 얕은 곳의 파도</span></div>
+    <div class="card"><b>천수 효과</b><span>얕아질수록 느려지고 높아지는 변화</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다.</p></aside>
+</section>
+
+<!-- 4 세 가지 -->
+<section class="slide" id="s-three" data-title="파도를 키우는 세 가지" data-part="① 파도의 발생">
+  <p class="kicker">① 해파의 발생 · 바람이 해수면을 끌고 누르면</p>
+  <h2>파도의 크기를 정하는 세 가지</h2>
+  <div class="three">
+    <div class="card" data-step="1"><div class="ic">💨</div><b class="nm"><b class="blank" data-n="1" data-step="1">풍속</b></b><p>바람이 얼마나 센가</p></div>
+    <div class="card" data-step="2"><div class="ic">📏</div><b class="nm"><b class="blank" data-n="2" data-step="2">취송 거리</b></b><p>바람이 같은 방향으로 불어 간 거리</p></div>
+    <div class="card" data-step="3"><div class="ic">⏱️</div><b class="nm"><b class="blank" data-n="3" data-step="3">지속 시간</b></b><p>바람이 얼마나 오래 불었나</p></div>
+  </div>
+  <p class="big center mt2" data-step="4">셋 중 <span class="c-red">하나만 모자라도</span> 파도는 더 자라지 못한다</p>
+  <aside class="script">
+    <p>해파는 바람이 해수면을 끌고 누르면서 생깁니다. 크기를 정하는 것은 딱 세 가지예요.</p>
+    <p data-at="1">빈칸 1번, 풍속.</p>
+    <p data-at="2">빈칸 2번, 취송 거리. 작은 호수에서는 아무리 센 바람이 불어도 큰 파도가 안 생기죠. 거리가 짧아서입니다.</p>
+    <p data-at="3">빈칸 3번, 지속 시간. 돌풍이 잠깐 불고 마는 것도 안 됩니다.</p>
+    <p data-at="4">셋 중 하나만 모자라도 파도는 그 이상 크지 못합니다. 단원 화면에서 파고 2.0~2.5 m를 만드는 조건을 찾는 미션이 이것이에요.</p>
+  </aside>
+</section>
+
+<!-- 5 풍랑과 너울 -->
+<section class="slide" id="s-swell" data-title="풍랑에서 너울로" data-part="① 파도의 발생">
+  <p class="kicker">① 해파의 발생 · 바람을 벗어나면</p>
+  <h2>거친 파도가 고르고 긴 파도로</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="바람이 부는 해역의 짧고 뾰족한 파도와 그 해역을 벗어난 길고 둥근 파도">
+    <defs><linearGradient id="sw-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#1864ab"/></linearGradient></defs>
+    <rect x="0" y="20" width="560" height="110" rx="16" fill="#e9ecef"/>
+    <g stroke="#495057" stroke-width="5" stroke-linecap="round"><line x1="60" y1="70" x2="180" y2="70"/><line x1="230" y1="90" x2="350" y2="90"/><line x1="400" y1="60" x2="520" y2="60"/></g>
+    <text x="280" y="118" font-size="22" font-weight="900" fill="#495057" text-anchor="middle">강풍이 부는 해역</text>
+    <path d="M0 200 l20 -30 l20 30 l20 -40 l20 40 l20 -26 l20 26 l20 -44 l20 44 l20 -30 l20 30 l20 -36 l20 36 l20 -24 l20 24 l20 -40 l20 40 l20 -28 l20 28 l20 -38 l20 38 l20 -30 l20 30 l20 -34 l20 34 l20 -26 l20 26 l20 -36 l20 36 L560 330 L0 330 Z" fill="url(#sw-sea)"/>
+    <path d="M560 200 Q630 150 700 200 T840 200 T980 200 T1120 200 T1260 200 T1400 200 L1400 330 L560 330 Z" fill="url(#sw-sea)"/>
+    <line x1="560" y1="20" x2="560" y2="320" stroke="#161b28" stroke-width="3" stroke-dasharray="8 6"/>
+    <g data-step="1"><text x="280" y="300" font-size="28" font-weight="900" fill="#fff" text-anchor="middle">짧고 뾰족하고 불규칙</text></g>
+    <g data-step="2"><text x="980" y="300" font-size="28" font-weight="900" fill="#fff" text-anchor="middle">길고 둥글고 고르다</text>
+      <path d="M700 120 H840" stroke="#161b28" stroke-width="3"/><path d="M700 110 V130 M840 110 V130" stroke="#161b28" stroke-width="3"/>
+      <text x="770" y="105" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">파장이 길다</text></g>
+    <text x="1395" y="40" font-size="17" fill="#5f6b80" text-anchor="end">⚠ 파고·파장은 과장한 모식도</text>
+  </svg>
+  <div class="cols" style="margin-top:20px">
+    <p data-step="1">바람이 부는 해역 안에서 자라는 파도 → <b class="blank" data-n="4" data-step="1">풍랑</b></p>
+    <p data-step="2">바람이 부는 해역을 벗어나 혼자 달리는 파도 → <b class="blank" data-n="5" data-step="2">너울</b></p>
+  </div>
+  <p class="small center" data-step="3">서핑에 쓰는 파도는 대부분 아주 먼 곳에서 온 너울이다</p>
+  <aside class="script">
+    <p>저기압 안에서 파도는 어떻게 생겼을까요?</p>
+    <p data-at="1">바람을 받으며 자라는 파도는 짧고 뾰족하고 제멋대로입니다. 빈칸 4번, 풍랑.</p>
+    <p data-at="2">바람이 부는 해역을 벗어난 파도는 바다를 건너며 고르고 긴 모습으로 정리됩니다. 빈칸 5번, 너울.</p>
+    <p data-at="3">첫 추리로 돌아가면, 대회장 파도는 그날 바람이 아니라 먼바다에서 온 너울이에요.</p>
+  </aside>
+</section>
+
+<!-- 6 심해파 속도 -->
+<section class="slide" id="s-deep" data-title="깊은 바다의 파도는 파장이 정한다" data-part="② 너울의 전파">
+  <p class="kicker">② 너울의 전파 · 깊은 바다에서</p>
+  <h2>파장이 긴 너울일수록 빠르다</h2>
+  <div class="cols w46" style="align-items:center">
+    <div>
+      <p class="formula" data-step="1">심해파의 속도<br>v = √(gL / 2π)</p>
+      <p class="small" data-step="1">g = 9.8 m/s² · L = 파장</p>
+      <p class="big mt" data-step="2">속도는 <b class="blank" data-n="6" data-step="2">파장</b>만이 정한다<br><span class="small">수심은 상관없다</span></p>
+    </div>
+    <svg viewBox="0 0 820 460" width="820" height="460" aria-label="파장에 따른 심해파의 속도 그래프">
+      <g stroke="#e8edf4" stroke-width="2"><line x1="90" y1="70" x2="780" y2="70"/><line x1="90" y1="170" x2="780" y2="170"/><line x1="90" y1="270" x2="780" y2="270"/></g>
+      <line x1="90" y1="370" x2="790" y2="370" stroke="#161b28" stroke-width="4"/><line x1="90" y1="370" x2="90" y2="40" stroke="#161b28" stroke-width="4"/>
+      <g font-size="21" font-weight="800" fill="#161b28" text-anchor="middle"><text x="90" y="400">0</text><text x="315" y="400">100</text><text x="540" y="400">200</text><text x="765" y="400">300</text></g>
+      <g font-size="21" font-weight="800" fill="#161b28" text-anchor="end"><text x="80" y="377">0</text><text x="80" y="277">10</text><text x="80" y="177">20</text><text x="80" y="77">30</text></g>
+      <text x="790" y="440" font-size="21" font-weight="800" fill="#5f6b80" text-anchor="end">파장 L (m)</text>
+      <text x="100" y="30" font-size="21" font-weight="800" fill="#5f6b80">속도 (m/s)</text>
+      <path id="dp-curve" d="" fill="none" stroke="#1462d8" stroke-width="6"/>
+      <g data-step="2"><circle cx="315" cy="245" r="9" fill="#1462d8"/><text x="330" y="282" font-size="21" font-weight="900" fill="#1462d8">100 m → 12.5 m/s</text>
+        <circle cx="720" cy="161" r="9" fill="#d9302c"/><text x="705" y="140" font-size="21" font-weight="900" fill="#d9302c" text-anchor="end">280 m → 20.9 m/s</text></g>
+    </svg>
+  </div>
+  <aside class="script">
+    <p>바람을 벗어난 너울은 얼마나 빨리 달릴까요?</p>
+    <p data-at="1">깊은 바다에서 파도의 속도는 이 식으로 구합니다. 식에 수심이 없다는 데 주목하세요.</p>
+    <p data-at="2">빈칸 6번, 파장. 파장이 긴 너울일수록 빨라서 먼저 도착합니다. 해변에 긴 너울이 먼저 들어오고 짧은 파도가 뒤따르는 까닭이에요.</p>
+  </aside>
+</section>
+
+<!-- 7 48시간 -->
+<section class="slide soft" id="s-arrive" data-title="48시간 뒤 도착할 파장" data-part="② 너울의 전파">
+  <p class="kicker">② 너울의 전파 · 계산</p>
+  <h2>48시간 뒤에 딱 맞춰 도착하는 너울</h2>
+  <p class="eq" data-step="1">① 필요한 속도 = 3,600 km ÷ 48시간 = 3,600,000 m ÷ 172,800 s ≈ <span class="c-blue">20.8 m/s</span></p>
+  <p class="eq" data-step="2">② v = √(gL/2π) → L = 2πv² ÷ g = 6.28 × 20.8² ÷ 9.8</p>
+  <p class="eq" data-step="3">③ L ≈ <b class="blank" data-n="7" data-step="3">280</b> m 인 너울</p>
+  <div class="card yel mt2" data-step="4"><p style="margin:0">실제 너울 무리의 에너지는 이보다 <b>절반 속도(군속도)</b>로 나아가서, 실제 예보는 도착을 더 늦게 잡습니다.</p></div>
+  <aside class="script">
+    <p>대회는 48시간 뒤, 저기압은 3,600 km 밖. 그때 딱 맞춰 도착하려면 파장이 얼마인 너울이어야 할까요?</p>
+    <p data-at="1">먼저 속도. 거리를 시간으로 나누면 초속 약 20.8 m입니다.</p>
+    <p data-at="2">식을 L에 대해 정리합니다.</p>
+    <p data-at="3">빈칸 7번, 약 280 m. 단원 화면 미션 값이에요.</p>
+    <p data-at="4">과학자의 눈 하나. 실제로는 에너지가 군속도로 가서 더 늦게 옵니다. 계산 모형의 한계를 짚어 줍니다.</p>
+  </aside>
+</section>
+
+<!-- 8 심해파와 천해파 -->
+<section class="slide" id="s-orbit" data-title="심해파와 천해파" data-part="③ 해안으로">
+  <p class="kicker">③ 해안으로 · 수심과 파장을 비교하면</p>
+  <h2>물 입자의 궤도가 달라진다</h2>
+  <svg class="graph" viewBox="0 0 1400 400" width="1400" height="400" aria-label="깊은 바다의 원 궤도와 얕은 바다의 납작한 타원 궤도">
+    <defs><linearGradient id="ob-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient>
+      <linearGradient id="ob-sand" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9d8a6"/><stop offset="1" stop-color="#b08d57"/></linearGradient></defs>
+    <rect x="0" y="40" width="680" height="350" rx="14" fill="url(#ob-sea)"/>
+    <path d="M0 60 Q85 25 170 60 T340 60 T510 60 T680 60" fill="none" stroke="#0b3d6e" stroke-width="4"/>
+    <g fill="none" stroke="#fff" stroke-width="4"><circle cx="340" cy="105" r="42"/><circle cx="340" cy="195" r="24"/><circle cx="340" cy="265" r="12"/><circle cx="340" cy="320" r="5"/></g>
+    <text x="20" y="380" font-size="22" font-weight="900" fill="#fff">깊은 곳: 아래로 갈수록 작은 원</text>
+    <rect x="720" y="40" width="680" height="200" rx="14" fill="url(#ob-sea)"/>
+    <rect x="720" y="240" width="680" height="150" rx="14" fill="url(#ob-sand)"/>
+    <path d="M720 60 Q805 25 890 60 T1060 60 T1230 60 T1400 60" fill="none" stroke="#0b3d6e" stroke-width="4"/>
+    <g fill="none" stroke="#fff" stroke-width="4"><ellipse cx="1060" cy="105" rx="50" ry="30"/><ellipse cx="1060" cy="165" rx="48" ry="16"/><line x1="1015" y1="222" x2="1105" y2="222"/></g>
+    <text x="740" y="320" font-size="22" font-weight="900" fill="#5b3b10">얕은 곳: 해저에 눌린 납작한 타원</text>
+    <g data-step="1"><rect x="20" y="0" width="300" height="34" rx="10" fill="#1462d8"/><text x="170" y="25" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">수심 &gt; 파장의 1/2</text></g>
+    <g data-step="2"><rect x="740" y="0" width="300" height="34" rx="10" fill="#e8590c"/><text x="890" y="25" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">수심 &lt; 파장의 1/20</text></g>
+    <text x="1395" y="380" font-size="17" fill="#5b3b10" text-anchor="end">⚠ 궤도 크기는 과장</text>
+  </svg>
+  <div class="cols" style="margin-top:16px">
+    <p data-step="1"><b class="blank" data-n="8" data-step="1">심해파</b>: 원 궤도 · v = √(gL/2π)</p>
+    <p data-step="2"><b class="blank" data-n="9" data-step="2">천해파</b>: 타원 궤도 · v = √(gh), 속도는 <b class="blank" data-n="10" data-step="3">수심</b>만이 정한다</p>
+  </div>
+  <aside class="script">
+    <p>파도가 지나갈 때 물은 앞으로 흘러가는 게 아니라 제자리에서 빙글 돕니다. 그 궤도를 봅시다.</p>
+    <p data-at="1">수심이 파장의 절반보다 깊으면 해저가 파도를 전혀 못 느낍니다. 물 입자는 원을 그리고, 아래로 갈수록 원이 작아져요. 빈칸 8번, 심해파.</p>
+    <p data-at="2">수심이 파장의 1/20보다 얕으면 해저가 파도를 붙잡습니다. 궤도는 납작한 타원이 되고, 바닥 근처는 앞뒤로만 움직이죠. 빈칸 9번, 천해파.</p>
+    <p data-at="3">천해파의 속도는 √(gh). 빈칸 10번, 이번에는 수심만이 정합니다. 심해파와 정반대예요.</p>
+  </aside>
+</section>
+
+<!-- 9 280 m 너울 -->
+<section class="slide" id="s-280" data-title="280 m 너울은 어디서 바뀔까" data-part="③ 해안으로">
+  <p class="kicker">③ 해안으로 · 우리 너울에 적용하면</p>
+  <h2>파장 280 m 너울은 어디서 바뀔까</h2>
+  <svg class="graph" viewBox="0 0 1400 300" width="1400" height="300" aria-label="먼바다에서 해안까지 수심이 얕아지는 단면과 심해파·천해파 구간">
+    <defs><linearGradient id="t2-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#1864ab"/></linearGradient></defs>
+    <path d="M0 30 H1400 V60 L1400 60 L1300 60 L0 280 Z" fill="none"/>
+    <rect x="0" y="30" width="1400" height="250" fill="url(#t2-sea)"/>
+    <path d="M0 280 L500 280 L900 150 L1250 60 L1400 40 L1400 300 L0 300 Z" fill="#c9a66b"/>
+    <line x1="0" y1="30" x2="1400" y2="30" stroke="#0b3d6e" stroke-width="4"/>
+    <g data-step="1"><line x1="700" y1="30" x2="700" y2="215" stroke="#1462d8" stroke-width="4" stroke-dasharray="10 6"/>
+      <text x="690" y="70" font-size="23" font-weight="900" fill="#fff" text-anchor="end">← 심해파 (수심 140 m보다 깊다)</text></g>
+    <g data-step="2"><line x1="1170" y1="30" x2="1170" y2="82" stroke="#e8590c" stroke-width="5" stroke-dasharray="10 6"/>
+      <text x="1180" y="120" font-size="23" font-weight="900" fill="#fff">천해파 →</text><text x="1180" y="148" font-size="20" font-weight="800" fill="#fff">(14 m보다 얕다)</text></g>
+    <text x="900" y="250" font-size="20" font-weight="800" fill="#5b3b10">그 사이는 둘의 중간</text>
+    <text x="1395" y="292" font-size="16" fill="#5b3b10" text-anchor="end">⚠ 수심은 과장한 모식도</text>
+  </svg>
+  <div class="cols mt">
+    <p data-step="1">280 m ÷ 2 = 140 m → 수심 140 m보다 깊으면 심해파</p>
+    <p data-step="2">280 m ÷ 20 = 14 m → 수심 14 m보다 얕으면 천해파</p>
+  </div>
+  <aside class="script">
+    <p>같은 너울도 어디 있느냐에 따라 심해파도 되고 천해파도 됩니다. 기준은 그 자리의 파장과 수심의 비율이에요.</p>
+    <p data-at="1">파장 280 m 너울은 수심 140 m보다 깊으면 심해파.</p>
+    <p data-at="2">14 m보다 얕아지면 천해파입니다. 실제로는 얕아지면서 파장도 줄어드니, 판정은 그 자리의 파장으로 해야 한다는 점도 덧붙입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 천수 효과 -->
+<section class="slide" id="s-shoal" data-title="해안에서 솟아오르는 파도" data-part="③ 해안으로">
+  <p class="kicker">③ 해안으로 · 수심이 얕아지면</p>
+  <h2>느려지고, 짧아지고, 높아지고, 부서진다</h2>
+  <svg class="graph" viewBox="0 0 1400 330" width="1400" height="330" aria-label="해안으로 갈수록 파장은 짧아지고 파고는 높아지다가 물마루가 무너지는 단면">
+    <defs><linearGradient id="sh-sea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#74c0fc"/><stop offset="1" stop-color="#1864ab"/></linearGradient></defs>
+    <path d="M0 200 Q110 170 220 200 T440 200 Q520 165 600 200 T760 200 Q815 150 870 200 T980 200 Q1020 120 1060 200 Q1090 90 1130 110 Q1110 140 1150 200 L1400 230 L1400 330 L0 330 Z" fill="url(#sh-sea)"/>
+    <path d="M0 330 L600 330 L1000 270 L1400 210 L1400 330 Z" fill="#c9a66b"/>
+    <g data-step="1"><path d="M0 120 H440" stroke="#161b28" stroke-width="3"/><path d="M0 110 V130 M440 110 V130" stroke="#161b28" stroke-width="3"/><text x="220" y="105" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">파장이 길다 · 빠르다</text></g>
+    <g data-step="2"><path d="M760 110 H980" stroke="#161b28" stroke-width="3"/><path d="M760 100 V120 M980 100 V120" stroke="#161b28" stroke-width="3"/><text x="870" y="95" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">짧아지고 · 높아진다</text></g>
+    <g data-step="3"><text x="1150" y="70" font-size="22" font-weight="900" fill="#d9302c" text-anchor="middle">물마루가 무너진다</text></g>
+    <text x="1395" y="322" font-size="16" fill="#3b2a10" text-anchor="end">⚠ 파고는 과장한 모식도</text>
+  </svg>
+  <div class="cols" style="margin-top:14px">
+    <p data-step="2">속도가 줄면 파장은 <b class="blank" data-n="11" data-step="2">짧아지고</b>, 에너지가 좁은 곳에 몰려 파고는 <b class="blank" data-n="12" data-step="2">높아진다</b> (천수 효과)</p>
+    <p data-step="3">파고가 수심의 약 <b class="blank" data-n="13" data-step="3">0.8</b>배에 이르면 물마루가 앞으로 무너진다 → 서핑하는 파도</p>
+  </div>
+  <aside class="script">
+    <p>마지막 구간입니다. 너울이 해안으로 들어옵니다.</p>
+    <p data-at="1">먼바다에서는 길고 빠릅니다.</p>
+    <p data-at="2">천해파가 되면 수심이 얕을수록 느려지죠. 뒤의 물마루가 앞을 따라잡으니 파장이 빈칸 11번, 짧아지고, 같은 에너지가 좁은 곳에 몰리니 파고는 빈칸 12번, 높아집니다. 이것이 천수 효과예요.</p>
+    <p data-at="3">파고가 수심의 약 0.8배, 빈칸 13번에 이르면 물마루가 앞으로 무너집니다. 서핑하는 파도가 바로 이것입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 확인 -->
+<section class="slide" id="s-check1" data-title="확인 · 파도의 속도" data-part="③ 해안으로">
+  <p class="kicker">③ 해안으로 · 확인</p>
+  <h2>깊은 바다에서 파도의 속도를 정하는 것은?</h2>
+  <div class="opts" style="max-width:1150px">
+    <div class="opt wrong" data-step="1">① 수심</div>
+    <div class="opt right" data-step="1">② 파장</div>
+    <div class="opt wrong" data-step="1">③ 파고</div>
+    <div class="opt wrong" data-step="1">④ 그 자리의 풍속</div>
+  </div>
+  <p class="why mt" data-step="2">심해파의 속도는 √(gL/2π)로 파장만이 정합니다. 수심이 속도를 정하는 것은 해안 가까이의 천해파입니다.</p>
+  <aside class="script">
+    <p>짝과 30초 이야기하게 한 뒤 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">정답은 ②. ①을 고른 학생에게는 '깊은 바다'와 '얕은 바다'를 바꿔 다시 물어봅니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>사흘 뒤, 파도는 예보대로 들어왔다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">파도의 크기는 <b>풍속·취송 거리·지속 시간</b>이 정한다. 하나만 모자라도 더 자라지 못한다</li>
+    <li data-k="2" data-step="2">바람 해역을 벗어난 <b>너울</b>은 파장이 긴 것부터 먼저 도착한다</li>
+    <li data-k="3" data-step="3"><b>심해파</b>(수심 &gt; L/2): v = √(gL/2π), 원 궤도 · <b>천해파</b>(수심 &lt; L/20): v = √(gh), 납작한 타원 궤도</li>
+    <li data-k="4" data-step="4">해안에서 느려지며 파장은 짧아지고 파고는 높아지다가(천수 효과) 수심의 약 0.8배에서 부서진다</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다.</p></aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 수심 4 m인 해안에서 천해파의 속도는? (g = 9.8 m/s²)</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 약 2.0 m/s</div>
+        <div class="opt right" data-step="1">㉡ 약 6.3 m/s</div>
+        <div class="opt wrong" data-step="1">㉢ 약 39 m/s</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 너울에 대한 설명으로 옳은 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 바람이 부는 해역 안에서만 생긴다</div>
+        <div class="opt right" data-step="2">㉡ 깊은 바다에서 파장이 긴 것이 먼저 도착한다</div>
+        <div class="opt wrong" data-step="2">㉢ 해안에서 수심이 얕아지면 빨라진다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 √(9.8 × 4) = √39.2 ≈ 6.3, ㉡. ㉢은 제곱근을 빠뜨린 값입니다.</p>
+    <p data-at="2">2번은 ㉡.</p>
+  </aside>
+</section>
+
+<!-- 14 활동·다음 -->
+<section class="slide dark" id="s-next" data-title="직접 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">직접 해 보기</p>
+  <h2>이야기 ② 「사흘 뒤의 파도」</h2>
+  <div class="cols">
+    <div class="card"><h3>파도를 직접 만들어 보세요</h3><p>규정 파고를 만드는 바람 조건, 48시간 뒤 도착하는 파장, 심해파와 천해파를 만드는 미션이 기다립니다.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 화면 열기 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 26분</h3><p>지진 해일이 해안에 닿기까지 남은 시간을 계산하고, 폭풍 해일과 비교합니다.</p></div>
+  </div>
+  <aside class="script"><p>남은 시간에는 단원 화면의 이야기 ②를 열어 미션을 하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  /* 심해파 속도 곡선 v = √(gL/2π): 가로 0~300 m → 90~765 px, 세로 0~30 m/s → 370~70 px */
+  (function () {
+    var d = "", i;
+    for (i = 0; i <= 60; i++) { var L = i * 5, v = Math.sqrt(9.8 * L / (2 * Math.PI)); d += (i ? " L" : "M") + (90 + L * 2.25).toFixed(1) + " " + (370 - v * 10).toFixed(1); }
+    document.getElementById("dp-curve").setAttribute("d", d);
+  })();
+</script>
+</body>
+</html>
